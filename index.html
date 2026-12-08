@@ -19,12 +19,27 @@ main{max-width:1100px;margin:auto;padding:28px 20px}section{margin:28px 0;backgr
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{font-weight:bold;font-size:14px;color:#314761}input,select{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:10px;margin-top:5px;font:inherit;background:#fbfdff;color:var(--ink)}button{border:0;background:var(--blue);color:white;padding:13px 22px;border-radius:11px;font:inherit;font-weight:bold;cursor:pointer}button:hover{background:#084da9}.actions{grid-column:1/-1}
 .player-card{margin-top:22px;background:linear-gradient(135deg,#071b3a,#125fc0);color:white;border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.player-card h3{font-size:25px;margin:0;color:var(--gold)}.number{font-size:62px;font-weight:900;opacity:.9}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.stat{background:#ffffff1c;border:1px solid #ffffff30;padding:8px 13px;border-radius:12px}
 footer{text-align:center;background:#06152e;color:#cbd9ee;padding:24px;margin-top:40px}.muted{color:#64748b;font-size:13px}
+
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.feature{background:linear-gradient(145deg,#f1f7ff,#e6f0ff);border:1px solid #d8e7fb;border-radius:16px;padding:18px}
+.feature h3{margin:0 0 8px;color:#0b3978}
+.big-emoji{font-size:35px}
+.challenge-result{margin-top:12px;padding:13px;border-radius:12px;background:#071b3a;color:white;min-height:54px}
+.quiz-options{display:grid;gap:8px;margin-top:12px}
+.quiz-options button{background:#eaf3ff;color:#12345c;text-align:right}
+.quiz-options button:hover{background:#d7e8ff}
+.quiz-feedback{font-weight:bold;margin-top:10px;min-height:28px}
+.progress-row{margin:12px 0}
+.progress-row label{display:flex;justify-content:space-between}
+progress{width:100%;height:14px;accent-color:#1266d6}
+@media(max-width:600px){.feature{padding:15px}}
+
 @media(max-width:600px){section{padding:20px}.player-card{grid-template-columns:1fr}.number{font-size:44px}.hero{padding:42px 0}nav{align-items:flex-start}nav>div:last-child{display:flex;flex-wrap:wrap;gap:8px}nav a{margin:0}}
 </style>
 </head>
 <body>
 <header>
-<nav><div class="logo">👑 KING TAHA</div><div><a href="#discover">کشف دنیای فوتبال</a><a href="#career">کریر فوتبالی من</a></div></nav>
+<nav><div class="logo">👑 KING TAHA</div><div><a href="#discover">کشف دنیای فوتبال</a><a href="#career">کریر فوتبالی من</a><a href="#fun-zone">امکانات خفن</a></div></nav>
 <div class="hero"><h1>اینجا دنیای فوتبال منه!</h1><p>فوتبال فقط یک بازی نیست؛ ترکیبی از تلاش، تمرین، هوش، همکاری و رویاست. اینجا می‌تونی مسیر فوتبالی خودت رو بشناسی و کریر خودت رو بسازی.</p><a class="btn" href="#discover">شروع ماجراجویی ⚽</a></div>
 </header>
 <main>
@@ -64,6 +79,39 @@ footer{text-align:center;background:#06152e;color:#cbd9ee;padding:24px;margin-to
 </div>
 <p class="muted">این کارت نمایشی و سرگرمی است و رتبه یا آمار رسمی بازیکن محسوب نمی‌شود.</p>
 </section>
+
+<section id="fun-zone">
+<h2>🔥 منطقه امکانات خفن</h2>
+<p class="lead">چند قابلیت سرگرم‌کننده برای اینکه سایتت فقط یک پروفایل ساده نباشه!</p>
+<div class="feature-grid">
+<div class="feature">
+<div class="big-emoji">🎯</div><h3>چالش فوتبالی تصادفی</h3>
+<p>هر بار یک مأموریت تازه و ساده برای تمرین یا تماشای فوتبال بگیر.</p>
+<button type="button" id="challengeBtn">چالش جدید بده!</button>
+<div class="challenge-result" id="challengeResult" aria-live="polite">برای شروع روی دکمه بزن ⚽</div>
+</div>
+<div class="feature">
+<div class="big-emoji">🧠</div><h3>آزمون اطلاعات فوتبال</h3>
+<p id="quizQuestion">کدام بازیکن به لقب CR7 معروف است؟</p>
+<div class="quiz-options" id="quizOptions">
+<button type="button" data-answer="wrong">لیونل مسی</button>
+<button type="button" data-answer="correct">کریستیانو رونالدو</button>
+<button type="button" data-answer="wrong">نیمار</button>
+</div>
+<div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+<button type="button" id="nextQuiz" style="margin-top:8px">سؤال بعدی</button>
+</div>
+<div class="feature">
+<div class="big-emoji">📈</div><h3>پیگیری مهارت‌های من</h3>
+<p>میزان پیشرفت دلخواهت را مشخص کن؛ این مقدار فقط روی همین دستگاه ذخیره می‌شود.</p>
+<div class="progress-row"><label for="controlProgress">کنترل توپ <span id="controlValue">۵۰٪</span></label><input id="controlProgress" type="range" min="0" max="100" value="50"><progress id="controlBar" max="100" value="50"></progress></div>
+<div class="progress-row"><label for="passProgress">پاس‌کاری <span id="passValue">۵۰٪</span></label><input id="passProgress" type="range" min="0" max="100" value="50"><progress id="passBar" max="100" value="50"></progress></div>
+<div class="progress-row"><label for="shootProgress">شوت‌زنی <span id="shootValue">۵۰٪</span></label><input id="shootProgress" type="range" min="0" max="100" value="50"><progress id="shootBar" max="100" value="50"></progress></div>
+</div>
+</div>
+<div class="callout">🏆 <strong>هدف بزرگ:</strong> هر روز فقط یک قدم کوچک جلوتر برو؛ استمرار از رکوردهای یک‌روزه مهم‌تره.</div>
+</section>
+
 </main>
 <footer>👑 KING TAHA · دنیای فوتبال من ⚽<br><span class="muted">یک پروژه شخصی و غیررسمی فوتبالی</span></footer>
 <script>
@@ -79,6 +127,51 @@ document.getElementById('cardPosition').textContent='پست: '+position;
 document.getElementById('cardShirt').textContent='شماره: '+shirt;
 document.getElementById('cardNumber').textContent=shirt;
 });
+
+const challenges = [
+"۵ دقیقه با آرامش روی کنترل توپ تمرکز کن (در فضای امن).",
+"یک مسابقه تماشا کن و سه پاس هوشمندانه را پیدا کن.",
+"با یکی از اعضای خانواده درباره یک گل خاطره‌انگیز فوتبال صحبت کن.",
+"حرکت بدون توپ یک بازیکن را در یک مسابقه زیر نظر بگیر.",
+"۱۰ پاس آرام و دقیق با یک همراه انجام بده.",
+"اسم ۵ بازیکن را بگو که در پست دفاع بازی می‌کنند."
+];
+document.getElementById('challengeBtn').addEventListener('click',()=>{
+ const item=challenges[Math.floor(Math.random()*challenges.length)];
+ document.getElementById('challengeResult').textContent='⭐ '+item;
+});
+const quizzes=[
+{q:'کدام بازیکن به لقب CR7 معروف است؟',a:['لیونل مسی','کریستیانو رونالدو','نیمار'],correct:1},
+{q:'هر تیم فوتبال در شروع بازی چند بازیکن در زمین دارد؟',a:['۹ نفر','۱۰ نفر','۱۱ نفر'],correct:2},
+{q:'دروازه‌بان معمولاً با کدام بخش بدن می‌تواند توپ را در محوطه جریمه خودش بگیرد؟',a:['دست‌ها','فقط پاها','سر'],correct:0},
+{q:'جام جهانی فوتبال مردان معمولاً هر چند سال برگزار می‌شود؟',a:['هر دو سال','هر چهار سال','هر پنج سال'],correct:1}
+];
+let quizIndex=0;
+function showQuiz(){
+ const q=quizzes[quizIndex];
+ document.getElementById('quizQuestion').textContent=q.q;
+ const box=document.getElementById('quizOptions'); box.innerHTML='';
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.textContent=answer;
+  b.addEventListener('click',()=>{
+   document.getElementById('quizFeedback').textContent=i===q.correct?'آفرین! پاسخ درست بود 🏆':'این بار درست نبود؛ جواب صحیح: '+q.a[q.correct];
+   Array.from(box.children).forEach(x=>x.disabled=true);
+  });
+  box.appendChild(b);
+ });
+ document.getElementById('quizFeedback').textContent='';
+}
+document.getElementById('nextQuiz').addEventListener('click',()=>{quizIndex=(quizIndex+1)%quizzes.length;showQuiz();});
+function setupProgress(id){
+ const input=document.getElementById(id), value=document.getElementById(id.replace('Progress','Value')), bar=document.getElementById(id.replace('Progress','Bar'));
+ const key='kingTaha_'+id;
+ const saved=localStorage.getItem(key);
+ if(saved!==null) input.value=saved;
+ function update(){value.textContent=input.value+'٪';bar.value=input.value;localStorage.setItem(key,input.value);}
+ input.addEventListener('input',update);update();
+}
+setupProgress('controlProgress');setupProgress('passProgress');setupProgress('shootProgress');
+
 </script>
 </body>
 </html>
