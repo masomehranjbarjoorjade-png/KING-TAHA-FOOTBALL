@@ -46,7 +46,16 @@ footer{text-align:center;background:#06152e;color:#cbd9ee;padding:24px;margin-to
 <label>نام بازیکن<input id="playerName" maxlength="24" placeholder="مثلاً Taha" required></label>
 <label>پست مورد علاقه<select id="position"><option>مهاجم</option><option>وینگر</option><option>هافبک</option><option>مدافع</option><option>دروازه‌بان</option></select></label>
 <label>شماره پیراهن<input id="shirt" type="number" min="1" max="99" value="10"></label>
-<label>تیم یا باشگاه مورد علاقه<input id="team" maxlength="30" placeholder="نام تیم (اختیاری)"></label>
+<label>انتخاب تیم یا باشگاه مورد علاقه
+<select id="team">
+<option value="">انتخاب تیم...</option>
+<optgroup label="تیم‌های معروف ایرانی">
+<option>پرسپولیس</option><option>استقلال</option><option>سپاهان</option><option>تراکتور</option><option>فولاد خوزستان</option>
+</optgroup>
+<optgroup label="تیم‌های معروف خارجی">
+<option>رئال مادرید</option><option>بارسلونا</option><option>منچسترسیتی</option><option>منچستریونایتد</option><option>لیورپول</option><option>آرسنال</option><option>چلسی</option><option>بایرن مونیخ</option><option>پاری‌سن‌ژرمن</option><option>یوونتوس</option><option>آث میلان</option><option>اینتر</option><option>بوروسیا دورتموند</option>
+</optgroup>
+</select></label>
 <div class="actions"><button type="submit">ساخت کارت بازیکن ⚽</button></div>
 </form>
 <div class="player-card" id="playerCard" aria-live="polite">
