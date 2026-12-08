@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b3a">
+<meta name="application-name" content="KING TAHA FOOTBALL">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.svg">
 <title>KING TAHA | دنیای فوتبال من</title>
 <style>
 :root{--navy:#071b3a;--blue:#1266d6;--sky:#eaf3ff;--white:#fff;--gold:#ffd45a;--ink:#14243b}
@@ -321,6 +325,14 @@ document.getElementById('playerSearch').addEventListener('input',renderPlayerDir
 renderPlayerDirectory();renderPlayerCompare();
 
 
+</script>
+<script id="pwa-register">
+if("serviceWorker" in navigator){
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
+   .catch(function(error){console.warn("Football PWA:",error);});
+ });
+}
 </script>
 </body>
 </html>
