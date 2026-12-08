@@ -37,11 +37,18 @@ progress{width:100%;height:14px;accent-color:#1266d6}
 @media(max-width:600px){section{padding:20px}.player-card{grid-template-columns:1fr}.number{font-size:44px}.hero{padding:42px 0}nav{align-items:flex-start}nav>div:last-child{display:flex;flex-wrap:wrap;gap:8px}nav a{margin:0}}
 
 .trophy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px;margin-top:18px}.trophy-item{background:#f1f7ff;border:1px solid #d9e8fb;border-radius:14px;padding:14px}.trophy-item label{display:block}.trophy-item input,.trophy-item select{margin-top:7px}.trophy-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}.trophy-stat{background:linear-gradient(140deg,#071b3a,#125fc0);color:white;padding:15px;border-radius:13px;text-align:center}.trophy-stat b{display:block;color:#ffd45a;font-size:26px}.trophy-stat span{font-size:13px}
+
+.player-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.player-profile{background:#f1f7ff;border:1px solid #d8e7fb;border-radius:16px;padding:17px}
+.player-profile h3{margin:0;color:#0b3978}.player-profile .era{color:#64748b;font-size:13px}
+.player-details{margin-top:16px;padding:20px;border-radius:17px;background:linear-gradient(135deg,#071b3a,#125fc0);color:#fff}
+.player-details h3{margin:0;color:#ffd45a;font-size:25px}.player-details ul{padding-right:20px}
+.player-picker{max-width:520px}.player-pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff35;padding:6px 11px;border-radius:10px;margin:4px}
 </style>
 </head>
 <body>
 <header>
-<nav><div class="logo">👑 KING TAHA</div><div><a href="#discover">کشف دنیای فوتبال</a><a href="#career">کریر فوتبالی من</a><a href="#fun-zone">امکانات خفن</a></div></nav>
+<nav><div class="logo">👑 KING TAHA</div><div><a href="#discover">کشف دنیای فوتبال</a><a href="#career">کریر فوتبالی من</a><a href="#players">اسطوره‌ها</a><a href="#fun-zone">امکانات خفن</a></div></nav>
 <div class="hero"><h1>اینجا دنیای فوتبال منه!</h1><p>فوتبال فقط یک بازی نیست؛ ترکیبی از تلاش، تمرین، هوش، همکاری و رویاست. اینجا می‌تونی مسیر فوتبالی خودت رو بشناسی و کریر خودت رو بسازی.</p><a class="btn" href="#discover">شروع ماجراجویی ⚽</a></div>
 </header>
 <main>
@@ -99,6 +106,23 @@ progress{width:100%;height:14px;accent-color:#1266d6}
 <div class="trophy-stat"><b id="showGoals">0</b><span>گل زده</span></div><div class="trophy-stat"><b id="showAssists">0</b><span>پاس گل</span></div><div class="trophy-stat"><b id="showWorldCups">0</b><span>جام جهانی</span></div><div class="trophy-stat"><b id="showBallons">0</b><span>توپ طلا</span></div><div class="trophy-stat"><b id="showUCL">0</b><span>چمپیونزلیگ</span></div><div class="trophy-stat"><b id="showTeam" style="font-size:17px">انتخاب نشده</b><span>تیم فعلی</span></div>
 </div>
 <p class="muted">این آمارها برای کریر شخصی و سرگرمی هستند و به‌صورت خودکار با آمار واقعی بازیکنان تطبیق داده نمی‌شوند. اطلاعات در همین مرورگر ذخیره می‌شود.</p>
+</section>
+
+
+<section id="players">
+<h2>🌟 کتابخانه اسطوره‌ها و ستاره‌های فوتبال</h2>
+<p class="lead">یک بازیکن را انتخاب کن تا باشگاه‌هایی که در آن‌ها بازی کرده و مهم‌ترین افتخاراتش را ببینی. اطلاعات این بخش برای مرور سریع افتخارات مهم است؛ نه فهرست کامل تمام جوایز و آمار بازی‌ها.</p>
+<div class="player-picker"><label for="legendSelect">انتخاب بازیکن معروف</label><select id="legendSelect"><option value="messi">لیونل مسی</option><option value="ronaldo">کریستیانو رونالدو</option><option value="pele">پله</option><option value="maradona">دیگو مارادونا</option><option value="zidane">زین‌الدین زیدان</option><option value="ronaldinho">رونالدینیو</option><option value="cruyff">یوهان کرایف</option><option value="ronaldoNazario">رونالدو نازاریو</option><option value="neymar">نیمار</option><option value="mbappe">کیلیان امباپه</option><option value="haaland">ارلینگ هالند</option></select></div>
+<div class="player-details" id="playerDetails" aria-live="polite"></div>
+<div class="player-library">
+<div class="player-profile"><h3>🇦🇷 لیونل مسی</h3><span class="era">اسطوره آرژانتین · نسل جدیدتر</span><p>۸ توپ طلا · ۴ قهرمانی اروپا · قهرمان جام جهانی ۲۰۲۲</p></div>
+<div class="player-profile"><h3>🇵🇹 کریستیانو رونالدو</h3><span class="era">اسطوره پرتغال · نسل جدیدتر</span><p>۵ توپ طلا · ۵ قهرمانی اروپا · قهرمان یورو ۲۰۱۶</p></div>
+<div class="player-profile"><h3>🇧🇷 پله</h3><span class="era">اسطوره برزیل · نسل قدیمی</span><p>۳ قهرمانی جام جهانی · اسطوره باشگاه سانتوس</p></div>
+<div class="player-profile"><h3>🇦🇷 دیگو مارادونا</h3><span class="era">اسطوره آرژانتین · نسل قدیمی</span><p>قهرمان جام جهانی ۱۹۸۶ · اسطوره ناپولی</p></div>
+<div class="player-profile"><h3>🇫🇷 زین‌الدین زیدان</h3><span class="era">اسطوره فرانسه</span><p>توپ طلا ۱۹۹۸ · قهرمان جام جهانی و لیگ قهرمانان</p></div>
+<div class="player-profile"><h3>🇧🇷 رونالدینیو</h3><span class="era">ستاره برزیل</span><p>توپ طلا ۲۰۰۵ · قهرمان جام جهانی و لیگ قهرمانان</p></div>
+</div>
+<p class="muted">برای مشاهده جزئیات کامل‌تر هر بازیکن، از فهرست بالای این بخش استفاده کن.</p>
 </section>
 \n<section id="fun-zone">
 <h2>🔥 منطقه امکانات خفن</h2>
@@ -163,8 +187,24 @@ document.getElementById('challengeBtn').addEventListener('click',()=>{
 const quizzes=[
 {q:'کدام بازیکن به لقب CR7 معروف است؟',a:['لیونل مسی','کریستیانو رونالدو','نیمار'],correct:1},
 {q:'هر تیم فوتبال در شروع بازی چند بازیکن در زمین دارد؟',a:['۹ نفر','۱۰ نفر','۱۱ نفر'],correct:2},
-{q:'دروازه‌بان معمولاً با کدام بخش بدن می‌تواند توپ را در محوطه جریمه خودش بگیرد؟',a:['دست‌ها','فقط پاها','سر'],correct:0},
-{q:'جام جهانی فوتبال مردان معمولاً هر چند سال برگزار می‌شود؟',a:['هر دو سال','هر چهار سال','هر پنج سال'],correct:1}
+{q:'جام جهانی فوتبال مردان معمولاً هر چند سال برگزار می‌شود؟',a:['هر دو سال','هر چهار سال','هر پنج سال'],correct:1},
+{q:'کدام کشور قهرمان جام جهانی ۲۰۲۲ شد؟',a:['فرانسه','آرژانتین','برزیل'],correct:1},
+{q:'کدام بازیکن ۸ توپ طلا برده است؟',a:['مسی','رونالدو','زیدان'],correct:0},
+{q:'پله چند بار قهرمان جام جهانی شد؟',a:['یک بار','دو بار','سه بار'],correct:2},
+{q:'مارادونا در جام جهانی ۱۹۸۶ با کدام کشور قهرمان شد؟',a:['ایتالیا','آرژانتین','اسپانیا'],correct:1},
+{q:'لقب باشگاه رئال مادرید چیست؟',a:['کهکشانی‌ها','قرمزها','آبی‌ها'],correct:0},
+{q:'کدام تیم بازی‌های خانگی خود را در آنفیلد انجام می‌دهد؟',a:['آرسنال','لیورپول','چلسی'],correct:1},
+{q:'کدام بازیکن فرانسوی توپ طلای ۱۹۹۸ را برد؟',a:['زیدان','امباپه','بنزما'],correct:0},
+{q:'کدام کشور میزبان جام جهانی ۲۰۱۴ بود؟',a:['آلمان','روسیه','برزیل'],correct:2},
+{q:'کدام بازیکن برزیلی به دریبل‌های نمایشی و لبخند معروف بود؟',a:['رونالدینیو','کاکا','کافو'],correct:0},
+{q:'کدام باشگاه ایتالیایی در شهر تورین قرار دارد؟',a:['یوونتوس','اینتر','آث میلان'],correct:0},
+{q:'کدام بازیکن با پرتغال قهرمان یورو ۲۰۱۶ شد؟',a:['رونالدو','فیگو','په‌په'],correct:0},
+{q:'کدام پست معمولاً جلوی مدافعان بازی‌سازی می‌کند؟',a:['هافبک','دروازه‌بان','مدافع کناری'],correct:0},
+{q:'کدام تیم انگلیسی لقب شیاطین سرخ دارد؟',a:['منچستریونایتد','لیورپول','تاتنهام'],correct:0},
+{q:'کدام کشور زادگاه لیونل مسی است؟',a:['برزیل','آرژانتین','اروگوئه'],correct:1},
+{q:'کدام بازیکن نروژی مهاجم منچسترسیتی است؟',a:['هالند','اودگارد','سولسشر'],correct:0},
+{q:'کدام تیم اسپانیایی لقب بارسا دارد؟',a:['اتلتیکو مادرید','بارسلونا','سویا'],correct:1},
+{q:'کدام جام، رقابت ملی بین کشورهای اروپایی است؟',a:['کوپا آمریکا','یورو','لیبرتادورس'],correct:1}
 ];
 let quizIndex=0;
 function showQuiz(){
@@ -191,6 +231,22 @@ function setupProgress(id){
  input.addEventListener('input',update);update();
 }
 setupProgress('controlProgress');setupProgress('passProgress');setupProgress('shootProgress');
+
+const legends={
+messi:{name:'لیونل مسی',country:'آرژانتین',position:'مهاجم / بازی‌ساز',clubs:'بارسلونا، پاری‌سن‌ژرمن، اینتر میامی',ballon:'۸',ucl:'۴',world:'۱ (۲۰۲۲)',other:'۲ کوپا آمریکا (۲۰۲۱ و ۲۰۲۴)، طلای المپیک ۲۰۰۸، جام جهانی زیر ۲۰ سال ۲۰۰۵',note:'آمار رسمی باشگاهی بارسلونا: ۶۷۲ گل در ۷۷۸ بازی.'},
+ronaldo:{name:'کریستیانو رونالدو',country:'پرتغال',position:'مهاجم',clubs:'اسپورتینگ، منچستریونایتد، رئال مادرید، یوونتوس، النصر',ballon:'۵',ucl:'۵',world:'۰',other:'قهرمان یورو ۲۰۱۶ و لیگ ملت‌های اروپا ۲۰۱۹ و ۲۰۲۵',note:'در رئال مادرید ۴۵۱ گل در ۴۳۸ بازی رسمی زد.'},
+pele:{name:'پله',country:'برزیل',position:'مهاجم',clubs:'سانتوس، نیویورک کاسموس',ballon:'۰ رسمی؛ توپ طلای افتخاری ۲۰۱۴',ucl:'۰',world:'۳ (۱۹۵۸، ۱۹۶۲، ۱۹۷۰)',other:'قهرمانی‌های متعدد ایالتی و ملی با سانتوس؛ یکی از بزرگ‌ترین اسطوره‌های تاریخ فوتبال',note:'جایزه توپ طلای افتخاری با توپ طلای رقابتی رسمی تفاوت دارد.'},
+maradona:{name:'دیگو مارادونا',country:'آرژانتین',position:'هافبک هجومی',clubs:'آرژانتینوس جونیورز، بوکاجونیورز، بارسلونا، ناپولی، سویا، نیولز اولد بویز',ballon:'۰ رسمی؛ توپ طلای افتخاری ۱۹۹۵',ucl:'۰',world:'۱ (۱۹۸۶)',other:'قهرمانی سری آ با ناپولی و جام حذفی ایتالیا؛ قهرمان جام جهانی جوانان؟ خیر',note:'توپ طلای افتخاری ۱۹۹۵ برای دستاوردهای دوران بازی بود.'},
+zidane:{name:'زین‌الدین زیدان',country:'فرانسه',position:'هافبک هجومی',clubs:'کن، بوردو، یوونتوس، رئال مادرید',ballon:'۱ (۱۹۹۸)',ucl:'۱ (۲۰۰۲)',world:'۱ (۱۹۹۸)',other:'قهرمان یورو ۲۰۰۰؛ قهرمانی لیگ‌های ایتالیا و اسپانیا',note:'گل معروف فینال لیگ قهرمانان ۲۰۰۲ را برای رئال مادرید زد.'},
+ronaldinho:{name:'رونالدینیو',country:'برزیل',position:'هافبک هجومی / وینگر',clubs:'گرمیو، پاری‌سن‌ژرمن، بارسلونا، آث میلان، فلامنگو، اتلتیکو مینیرو، کرتارو، فلومیننزه',ballon:'۱ (۲۰۰۵)',ucl:'۱ (۲۰۰۶)',world:'۱ (۲۰۰۲)',other:'قهرمان کوپا آمریکا ۱۹۹۹ و جام کنفدراسیون‌ها ۲۰۰۵',note:'در سال ۲۰۰۵ بهترین بازیکن جهان از نگاه فیفا نیز شد.'},
+cruyff:{name:'یوهان کرایف',country:'هلند',position:'مهاجم / بازی‌ساز',clubs:'آژاکس، بارسلونا، لس‌آنجلس آزتکس، واشینگتن دیپلماتس، لوانته، فاینورد',ballon:'۳ (۱۹۷۱، ۱۹۷۳، ۱۹۷۴)',ucl:'۳ جام باشگاه‌های اروپا با آژاکس',world:'۰؛ نایب‌قهرمان ۱۹۷۴',other:'قهرمانی‌های متعدد لیگ هلند و اسپانیا؛ قهرمان جام باشگاه‌های اروپا ۱۹۷۱ تا ۱۹۷۳',note:'جام باشگاه‌های اروپا، نام پیشین رقابت امروزی لیگ قهرمانان اروپا بود.'},
+ronaldoNazario:{name:'رونالدو نازاریو',country:'برزیل',position:'مهاجم',clubs:'کروزویرو، آیندهوون، بارسلونا، اینتر، رئال مادرید، آث میلان، کورینتیانس',ballon:'۲ (۱۹۹۷، ۲۰۰۲)',ucl:'۰',world:'۲ (۱۹۹۴، ۲۰۰۲؛ در ۱۹۹۴ بازی نکرد)',other:'قهرمان کوپا آمریکا ۱۹۹۷ و ۱۹۹۹؛ قهرمان جام یوفا ۱۹۹۸ با اینتر',note:'در جام جهانی ۲۰۰۲ بهترین گلزن مسابقات شد.'},
+neymar:{name:'نیمار',country:'برزیل',position:'مهاجم / وینگر',clubs:'سانتوس، بارسلونا، پاری‌سن‌ژرمن، الهلال، سانتوس',ballon:'۰',ucl:'۱ (۲۰۱۵)',world:'۰',other:'قهرمان کوپا لیبرتادورس ۲۰۱۱؛ طلای المپیک ۲۰۱۶',note:'با بارسلونا در سال ۲۰۱۵ سه‌گانه داخلی و اروپایی را برد.'},
+mbappe:{name:'کیلیان امباپه',country:'فرانسه',position:'مهاجم / وینگر',clubs:'موناکو، پاری‌سن‌ژرمن، رئال مادرید',ballon:'۰',ucl:'۰',world:'۱ (۲۰۱۸)',other:'قهرمان لیگ ملت‌های اروپا ۲۰۲۱؛ قهرمانی‌های متعدد لیگ فرانسه',note:'در فینال جام جهانی ۲۰۲۲ هت‌تریک کرد.'},
+haaland:{name:'ارلینگ هالند',country:'نروژ',position:'مهاجم',clubs:'مولده، ردبول زالتسبورگ، بوروسیا دورتموند، منچسترسیتی',ballon:'۰',ucl:'۱ (۲۰۲۳)',world:'۰',other:'قهرمان لیگ برتر انگلیس و جام حذفی انگلیس؛ سه‌گانه با منچسترسیتی در ۲۰۲۳',note:'در فصل ۲۰۲۲–۲۳ آقای گل لیگ قهرمانان اروپا شد.'}
+};
+function showLegend(){const p=legends[document.getElementById('legendSelect').value];document.getElementById('playerDetails').innerHTML='<h3>'+p.name+' · '+p.country+'</h3><p>پست: '+p.position+'</p><p><strong>باشگاه‌ها:</strong> '+p.clubs+'</p><div class="stats"><span class="player-pill">🥇 توپ طلا: '+p.ballon+'</span><span class="player-pill">🏆 اروپا: '+p.ucl+'</span><span class="player-pill">🌍 جام جهانی: '+p.world+'</span></div><p><strong>افتخارات مهم دیگر:</strong> '+p.other+'</p><p class="muted" style="color:#dbeafe">'+p.note+'</p>';}
+document.getElementById('legendSelect').addEventListener('change',showLegend);showLegend();
 
 </script>
 </body>
