@@ -44,6 +44,17 @@ progress{width:100%;height:14px;accent-color:#1266d6}
 .player-details{margin-top:16px;padding:20px;border-radius:17px;background:linear-gradient(135deg,#071b3a,#125fc0);color:#fff}
 .player-details h3{margin:0;color:#ffd45a;font-size:25px}.player-details ul{padding-right:20px}
 .player-picker{max-width:520px}.player-pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff35;padding:6px 11px;border-radius:10px;margin:4px}
+
+.player-directory-item{background:#f1f7ff;border:1px solid #d8e7fb;border-radius:14px;padding:13px;display:flex;align-items:center;gap:10px}
+.player-directory-item label{display:flex;align-items:center;gap:10px;width:100%;cursor:pointer}
+.player-directory-item input{width:auto;margin:0;accent-color:#1266d6}
+.player-directory-item .player-name{font-weight:bold;color:#0b3978}
+.player-directory-item .player-meta{font-size:12px;color:#64748b}
+.player-compare-card{background:#f1f7ff;border:1px solid #d8e7fb;border-radius:14px;padding:15px;min-width:0}
+.player-compare-card h4{margin:0 0 8px;color:#0b3978}
+.player-compare-card p{margin:5px 0;font-size:14px}
+.player-details .muted{color:#dbeafe}
+
 </style>
 </head>
 <body>
@@ -110,19 +121,20 @@ progress{width:100%;height:14px;accent-color:#1266d6}
 
 
 <section id="players">
-<h2>🌟 کتابخانه اسطوره‌ها و ستاره‌های فوتبال</h2>
-<p class="lead">یک بازیکن را انتخاب کن تا باشگاه‌هایی که در آن‌ها بازی کرده و مهم‌ترین افتخاراتش را ببینی. اطلاعات این بخش برای مرور سریع افتخارات مهم است؛ نه فهرست کامل تمام جوایز و آمار بازی‌ها.</p>
-<div class="player-picker"><label for="legendSelect">انتخاب بازیکن معروف</label><select id="legendSelect"><option value="messi">لیونل مسی</option><option value="ronaldo">کریستیانو رونالدو</option><option value="pele">پله</option><option value="maradona">دیگو مارادونا</option><option value="zidane">زین‌الدین زیدان</option><option value="ronaldinho">رونالدینیو</option><option value="cruyff">یوهان کرایف</option><option value="ronaldoNazario">رونالدو نازاریو</option><option value="neymar">نیمار</option><option value="mbappe">کیلیان امباپه</option><option value="haaland">ارلینگ هالند</option></select></div>
-<div class="player-details" id="playerDetails" aria-live="polite"></div>
-<div class="player-library">
-<div class="player-profile"><h3>🇦🇷 لیونل مسی</h3><span class="era">اسطوره آرژانتین · نسل جدیدتر</span><p>۸ توپ طلا · ۴ قهرمانی اروپا · قهرمان جام جهانی ۲۰۲۲</p></div>
-<div class="player-profile"><h3>🇵🇹 کریستیانو رونالدو</h3><span class="era">اسطوره پرتغال · نسل جدیدتر</span><p>۵ توپ طلا · ۵ قهرمانی اروپا · قهرمان یورو ۲۰۱۶</p></div>
-<div class="player-profile"><h3>🇧🇷 پله</h3><span class="era">اسطوره برزیل · نسل قدیمی</span><p>۳ قهرمانی جام جهانی · اسطوره باشگاه سانتوس</p></div>
-<div class="player-profile"><h3>🇦🇷 دیگو مارادونا</h3><span class="era">اسطوره آرژانتین · نسل قدیمی</span><p>قهرمان جام جهانی ۱۹۸۶ · اسطوره ناپولی</p></div>
-<div class="player-profile"><h3>🇫🇷 زین‌الدین زیدان</h3><span class="era">اسطوره فرانسه</span><p>توپ طلا ۱۹۹۸ · قهرمان جام جهانی و لیگ قهرمانان</p></div>
-<div class="player-profile"><h3>🇧🇷 رونالدینیو</h3><span class="era">ستاره برزیل</span><p>توپ طلا ۲۰۰۵ · قهرمان جام جهانی و لیگ قهرمانان</p></div>
+<h2>🌟 بانک انتخاب و مقایسه بازیکنان فوتبال</h2>
+<p class="lead">نام بازیکن را جست‌وجو کن، از فهرست انتخابش کن و تا ۳ بازیکن را کنار هم مقایسه کن. اطلاعات این نسخه از پرونده‌های ثبت‌شده در سایت نمایش داده می‌شود؛ برای آمار کامل و زندهٔ هزاران بازیکن باید بعداً پایگاه دادهٔ معتبر به سایت متصل شود.</p>
+<div class="player-picker">
+<label for="playerSearch">🔎 جست‌وجوی بازیکن</label>
+<input id="playerSearch" type="search" placeholder="مثلاً مسی، رونالدو، نیمار..." autocomplete="off">
+<div id="playerDirectory" class="player-library" aria-live="polite"></div>
 </div>
-<p class="muted">برای مشاهده جزئیات کامل‌تر هر بازیکن، از فهرست بالای این بخش استفاده کن.</p>
+<div class="player-details" id="playerDetails" aria-live="polite"><p>برای دیدن اطلاعات، یک بازیکن را انتخاب کن.</p></div>
+<div style="margin-top:18px">
+<h3 style="color:#0b3978">⚖️ مقایسه بازیکنان انتخاب‌شده</h3>
+<p class="muted">حداکثر ۳ بازیکن را انتخاب کن. با برداشتن تیک، بازیکن از مقایسه حذف می‌شود.</p>
+<div id="playerCompare" class="player-library"></div>
+</div>
+<p class="muted">توجه: آمار گل، بازی و پاس گل در این نسخه فقط وقتی نمایش داده می‌شود که برای بازیکن دادهٔ قابل اتکا ثبت شده باشد. برای جلوگیری از اطلاعات ساختگی، موارد ناموجود با «ثبت نشده» مشخص می‌شوند.</p>
 </section>
 
 <section id="fun-zone">
@@ -246,8 +258,68 @@ neymar:{name:'نیمار',country:'برزیل',position:'مهاجم / وینگر
 mbappe:{name:'کیلیان امباپه',country:'فرانسه',position:'مهاجم / وینگر',clubs:'موناکو، پاری‌سن‌ژرمن، رئال مادرید',ballon:'۰',ucl:'۰',world:'۱ (۲۰۱۸)',other:'قهرمان لیگ ملت‌های اروپا ۲۰۲۱؛ قهرمانی‌های متعدد لیگ فرانسه',note:'در فینال جام جهانی ۲۰۲۲ هت‌تریک کرد.'},
 haaland:{name:'ارلینگ هالند',country:'نروژ',position:'مهاجم',clubs:'مولده، ردبول زالتسبورگ، بوروسیا دورتموند، منچسترسیتی',ballon:'۰',ucl:'۱ (۲۰۲۳)',world:'۰',other:'قهرمان لیگ برتر انگلیس و جام حذفی انگلیس؛ سه‌گانه با منچسترسیتی در ۲۰۲۳',note:'در فصل ۲۰۲۲–۲۳ آقای گل لیگ قهرمانان اروپا شد.'}
 };
-function showLegend(){const p=legends[document.getElementById('legendSelect').value];document.getElementById('playerDetails').innerHTML='<h3>'+p.name+' · '+p.country+'</h3><p>پست: '+p.position+'</p><p><strong>باشگاه‌ها:</strong> '+p.clubs+'</p><div class="stats"><span class="player-pill">🥇 توپ طلا: '+p.ballon+'</span><span class="player-pill">🏆 اروپا: '+p.ucl+'</span><span class="player-pill">🌍 جام جهانی: '+p.world+'</span></div><p><strong>افتخارات مهم دیگر:</strong> '+p.other+'</p><p class="muted" style="color:#dbeafe">'+p.note+'</p>';}
-document.getElementById('legendSelect').addEventListener('change',showLegend);showLegend();
+
+// بانک اطلاعاتی محلی این نسخه؛ فقط اطلاعات ثبت‌شده نمایش داده می‌شوند.
+const selectedPlayers = new Set();
+const knownPlayerKeys = Object.keys(legends);
+const playerAliases = {
+messi:'مسی لیونل messi lionel', ronaldo:'رونالدو کریستیانو cristiano cr7',
+pele:'پله pele edson', maradona:'مارادونا diego', zidane:'زیدان zidane',
+ronaldinho:'رونالدینیو ronaldinho', cruyff:'کرایف cruyff',
+ronaldoNazario:'رونالدو نازاریو رونالدو برزیلی r9 nazario',
+neymar:'نیمار neymar', mbappe:'امباپه mbappe', haaland:'هالند haaland'
+};
+const safeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function renderPlayerDirectory(){
+ const query=document.getElementById('playerSearch').value.trim().toLocaleLowerCase('fa');
+ const matches=knownPlayerKeys.filter(key=>{
+  const p=legends[key];
+  return (p.name+' '+p.country+' '+(playerAliases[key]||'')).toLocaleLowerCase('fa').includes(query);
+ });
+ const box=document.getElementById('playerDirectory'); box.innerHTML='';
+ if(!matches.length){box.innerHTML='<p class="muted">بازیکنی با این نام در بانک فعلی پیدا نشد. املای دیگری را امتحان کن.</p>';return;}
+ matches.forEach(key=>{
+  const p=legends[key], item=document.createElement('div'); item.className='player-directory-item';
+  const label=document.createElement('label');
+  const check=document.createElement('input'); check.type='checkbox'; check.checked=selectedPlayers.has(key);
+  check.setAttribute('aria-label','انتخاب '+p.name);
+  check.addEventListener('change',()=>{
+   if(check.checked){
+    if(selectedPlayers.size>=3){check.checked=false;alert('برای مقایسه حداکثر ۳ بازیکن انتخاب کن.');return;}
+    selectedPlayers.add(key);
+   }else selectedPlayers.delete(key);
+   renderPlayerDirectory(); renderPlayerCompare(); showPlayerDetails(key);
+  });
+  const info=document.createElement('span');
+  info.innerHTML='<span class="player-name">'+safeText(p.name)+'</span><br><span class="player-meta">'+safeText(p.country)+' · '+safeText(p.position)+'</span>';
+  label.append(check,info); item.append(label);
+  item.addEventListener('click',e=>{if(e.target!==check && e.target!==label){check.checked=!check.checked;check.dispatchEvent(new Event('change'));}});
+  box.append(item);
+ });
+}
+function showPlayerDetails(key){
+ const p=legends[key]; if(!p)return;
+ document.getElementById('playerDetails').innerHTML=
+ '<h3>'+safeText(p.name)+' · '+safeText(p.country)+'</h3>'+
+ '<p>پست: '+safeText(p.position)+'</p>'+
+ '<p><strong>باشگاه‌های دوران حرفه‌ای:</strong> '+safeText(p.clubs)+'</p>'+
+ '<div class="stats"><span class="player-pill">🥇 توپ طلا: '+safeText(p.ballon)+'</span><span class="player-pill">🏆 جام‌های قهرمانی اروپا: '+safeText(p.ucl)+'</span><span class="player-pill">🌍 جام جهانی: '+safeText(p.world)+'</span></div>'+
+ '<p><strong>افتخارات مهم دیگر:</strong> '+safeText(p.other)+'</p>'+
+ '<p class="muted">'+safeText(p.note)+'</p>'+
+ '<p class="muted">تعداد بازی، گل و پاس گلِ کامل دوران حرفه‌ای: در بانک فعلی ثبت نشده است.</p>';
+}
+function renderPlayerCompare(){
+ const box=document.getElementById('playerCompare'); box.innerHTML='';
+ if(!selectedPlayers.size){box.innerHTML='<p class="muted">هنوز بازیکنی برای مقایسه انتخاب نشده است.</p>';return;}
+ selectedPlayers.forEach(key=>{
+  const p=legends[key], card=document.createElement('div');card.className='player-compare-card';
+  card.innerHTML='<h4>'+safeText(p.name)+'</h4><p>کشور: '+safeText(p.country)+'</p><p>پست: '+safeText(p.position)+'</p><p>توپ طلا: <b>'+safeText(p.ballon)+'</b></p><p>قهرمانی اروپا: <b>'+safeText(p.ucl)+'</b></p><p>جام جهانی: <b>'+safeText(p.world)+'</b></p><p>باشگاه‌ها: '+safeText(p.clubs)+'</p>';
+  box.append(card);
+ });
+}
+document.getElementById('playerSearch').addEventListener('input',renderPlayerDirectory);
+renderPlayerDirectory();renderPlayerCompare();
+
 
 </script>
 </body>
